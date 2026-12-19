@@ -1,0 +1,31 @@
+title: Jyy Bing
+tagline: Data Engineer · Data Management · Data Products
+description: Data engineering, data management, and data products
+lang: en
+
+# GitHub project site: https://JyyB93.github.io/my-profile/
+url: "https://JyyB93.github.io"
+baseurl: "/my-profile"   # use "" if the repo is named JyyB93.github.io
+
+# Contact links shown in the header (leave blank to hide)
+author:
+  location: Malaysia
+  email: "ljyybing@gmail.com"          # e.g. you@example.com
+  github: JyyB93
+  linkedin: ""       # e.g. https://www.linkedin.com/in/your-handle
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  toc_levels: 2..3
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github

@@ -1,41 +1,40 @@
-# MkDocs Resume
+# Jekyll Resume
 
-A responsive resume website built with MkDocs Material and deployed to GitHub Pages using GitHub Actions.
+A responsive, print-friendly resume website built with Jekyll and deployed to GitHub Pages via GitHub Actions.
+
+## Structure
+
+```
+_config.yml              site title, tagline, contact links, baseurl
+index.md                 resume content (Markdown)
+_layouts/                default.html (page shell), resume.html
+assets/css/style.css     styling (light/dark mode + print styles)
+.github/workflows/       GitHub Pages deploy workflow
+```
 
 ## 1. Personalize
 
-Edit `docs/index.md` and replace:
-- `YOUR_EMAIL`
-- `YOUR_GITHUB_USERNAME`
-- `YOUR_LINKEDIN_URL`
-- Employment dates, education, certifications, and any project details you want to correct or expand
-
-Edit `mkdocs.yml` and replace `YOUR_GITHUB_USERNAME` and `YOUR_REPOSITORY` in `site_url` and `repo_url`.
+- `_config.yml`: set `author.email` and `author.linkedin` (blank values are hidden), and confirm `url` / `baseurl`.
+- `index.md`: fill in employment dates, education and certifications.
 
 ## 2. Preview locally
 
 ```bash
-python -m venv .venv
-# macOS / Linux
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-
-pip install -r requirements.txt
-mkdocs serve
+bundle install
+bundle exec jekyll serve --livereload
 ```
 
-Open the local URL printed by MkDocs (usually http://127.0.0.1:8000).
+Open http://127.0.0.1:4000/my-profile/ (the `baseurl` is included). Commit the generated `Gemfile.lock`.
 
-## 3. Publish to GitHub Pages
+## 3. Publish
 
-1. Create a GitHub repository, for example `my-resume`.
-2. Push this project to the repository's `main` branch.
-3. In GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-5. The workflow in `.github/workflows/deploy.yml` will build and deploy the site after each push to `main`.
+1. Push to the `main` branch.
+2. In GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. The workflow builds and deploys on every push.
 
-Your site will be available at:
+Site URL: `https://JyyB93.github.io/my-profile/`
+For a user site (`https://JyyB93.github.io/`), name the repo `JyyB93.github.io` and set `baseurl: ""`.
 
-`https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/`
+## Print / PDF
 
-For a user site URL (`https://YOUR_GITHUB_USERNAME.github.io/`), name the repository exactly `YOUR_GITHUB_USERNAME.github.io` and update `site_url` accordingly.
+Use your browser's Print → Save as PDF; the stylesheet has print styles.

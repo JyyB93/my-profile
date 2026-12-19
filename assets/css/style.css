@@ -1,0 +1,64 @@
+:root {
+  --bg: #ffffff;
+  --text: #263238;
+  --muted: #607d8b;
+  --primary: #455a64;   /* blue grey */
+  --accent: #00897b;    /* teal */
+  --border: #e0e6e9;
+  --header-bg: #eceff1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14191c;
+    --text: #e3e8ea;
+    --muted: #90a4ae;
+    --primary: #b0bec5;
+    --accent: #4db6ac;
+    --border: #2b363b;
+    --header-bg: #1c2428;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 800px; margin: 0 auto; padding: 0 1.25rem; }
+
+.site-header { background: var(--header-bg); border-bottom: 1px solid var(--border); padding: 2.5rem 0 1.75rem; }
+.site-header h1 { margin: 0; font-size: 2.2rem; color: var(--primary); }
+.tagline { margin: .25rem 0 .75rem; font-weight: 600; color: var(--accent); }
+.contact { margin: 0; color: var(--muted); }
+.contact > * + *::before { content: "·"; margin: 0 .6rem; color: var(--muted); }
+
+.content { padding-top: 1.5rem; padding-bottom: 4rem; }
+h2 {
+  margin: 2.2rem 0 .8rem; padding-bottom: .3rem; font-size: 1.4rem;
+  color: var(--primary); border-bottom: 2px solid var(--accent);
+}
+h3 { margin: 1.5rem 0 .3rem; font-size: 1.1rem; color: var(--text); }
+p { margin: .6rem 0; }
+ul { padding-left: 1.3rem; }
+li { margin: .3rem 0; }
+em { color: var(--muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+small { color: var(--muted); }
+code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .9em; }
+
+@media (max-width: 600px) {
+  .site-header h1 { font-size: 1.8rem; }
+}
+
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #444; --primary: #222; --accent: #222; --border: #bbb; --header-bg: #fff; }
+  body { font-size: 10.5pt; }
+  .site-header { padding: 0 0 .75rem; }
+  a { color: inherit; }
+  h2, h3 { break-after: avoid; }
+}
